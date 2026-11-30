@@ -28,4 +28,5 @@ Spinach code is hardware-agnostic: it compiles to OpenQASM, Cirq, Quil, Braket, 
 | [Classical Bit Ops](classical-bits.md) | NOT, SET, AND, OR, XOR, COPY |
 | [Imports](imports.md) | `import`, `from ... import`, `export`, modules |
 | [Standard library](stdlib.md) | Bell, GHZ, QFT, adders, comparators — ready to `from ... import` |
+| [IDE support](ide.md) | VS Code / Neovim / Helix / ... via the LSP server |
 | [API Server](api.md) | GraphQL API for remote compilation |

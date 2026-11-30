@@ -143,9 +143,9 @@ pyquil_program = Spinach.to_pyquil(code)
 
 ## LSP server (editor integration)
 
-Spinachlang ships a built-in Language Server Protocol (LSP) server for IDE integration. It provides diagnostics (syntax errors highlighted in real time) and auto-completions for gate names and declared identifiers.
+Spinachlang ships a built-in Language Server Protocol (LSP) server for IDE integration. It provides real-time diagnostics (syntax errors with exact positions from the Rust parser; semantic errors positioned at the offending name), completion (gates, keywords, declared names, importable modules), hover, go-to-definition (including into imported modules), references, rename, and a document outline. See [IDE support](ide.md) for per-editor setup — VS Code, Neovim, Helix, Emacs and more.
 
-### Start in stdio mode (default, for editors like Neovim/VS Code):
+### Start in stdio mode (default, for editors):
 
 ```bash
 spinachlang-lsp
