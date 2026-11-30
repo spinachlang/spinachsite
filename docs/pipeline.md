@@ -19,17 +19,19 @@ name : H | Y
 1 -> H | Y
 ```
 
-### Once named they can be traversed in reverse:
+### Once named they can be run in reverse:
 
 ```spinach
 1 -> name | name <-
 ```
 
-Here, the first `name` is traversed from left to right and the second time from right to left. It's equivalent to:
+`name <-` applies the **inverse (adjoint)** of the pipeline: gates in reverse order, each daggered. For `name : H | Y` (H and Y are self-adjoint) this is equivalent to:
 
 ```spinach
 1 -> H | Y | Y | H
 ```
+
+but in general each gate is inverted too, e.g. `S <-` becomes `ST` and `RX(0.25) <-` becomes `RX(-0.25)`, so `name | name <-` is always the identity up to global phase.
 
 ---
 
@@ -522,7 +524,7 @@ q 0 -> PHASE(0.5)    # adds a global phase of π/2
 Wraps a named instruction pipeline into a pytket `CircBox` sub-circuit:
 
 ```spinach
-bell_prep : H  FCX(q 1)
+bell_prep : H | FCX(q 1)
 [q 0, q 1] -> CIRCBOX(bell_prep)
 ```
 

@@ -50,8 +50,8 @@ q0 -> X if b0 else Z   # X on |1⟩ result, Z on |0⟩ result
 Wrap multiple gates in parentheses when a branch contains more than one gate:
 
 ```spinach
-q0 -> (H  X) if b0
-q0 -> (H  X) if b0 else (Z  S)
+q0 -> (H | X) if b0
+q0 -> (H | X) if b0 else (Z | S)
 ```
 
 ## Named instructions in conditions
@@ -61,7 +61,7 @@ Named pipelines work in conditional branches too:
 ```spinach
 q0   : q 0
 b0   : b 0
-flip : X  Z
+flip : X | Z
 
 q0 -> M
 q0 -> flip if b0   # applies X then Z when b0 = 1
@@ -80,10 +80,10 @@ bmsg  : b 0
 balic : b 1
 
 # Share a Bell pair between alice and bob
-alice -> H  FCX(q 2)
+alice -> H | FCX(q 2)
 
 # Bell measurement on msg and alice
-msg   -> FCX(q 1)  H
+msg   -> FCX(q 1) | H
 [msg, alice] -> M
 
 # Classical feedforward: bob applies corrections
@@ -94,5 +94,5 @@ bob -> Z if bmsg
 ## Notes
 
 - The condition bit must be declared with `b` before it is used in `if`.
-- Conditional actions compile to pytket `Conditional` operations and are fully supported in JSON output. QASM 2.0 export only supports conditions on the full classical register (not individual bits); use `spinachlang -l json` for full fidelity.
+- Conditional actions compile to pytket `Conditional` operations and are fully supported in JSON output. QASM export uses the qelib1 header by default and automatically falls back to hqslib1 when the circuit needs per-bit conditions or classical logic.
 - The `*` wildcard is supported as a target for conditional actions.

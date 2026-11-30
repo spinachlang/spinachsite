@@ -62,7 +62,7 @@ Compile it to a target language:
 spinachlang -l qasm example.sph
 ```
 
-This creates `example.qasm` in the same directory.
+This creates `example.qasm` in the current working directory (or at the path given with `-o`).
 
 ### Supported output languages
 
@@ -97,7 +97,7 @@ Takes a code string and returns a pytket `Circuit` object that you can simulate,
 ```python
 import spinachlang
 
-circuit = spinachlang.create_tket_circuit(code="q 0 -> H | FCX(q 1)  M")
+circuit = spinachlang.create_tket_circuit(code="q 0 -> H | FCX(q 1) | M")
 print(circuit.get_commands())
 ```
 

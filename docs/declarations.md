@@ -91,7 +91,7 @@ pair -> H   # applies H to both alice and bob
 A pipeline is a named sequence of gates that can be applied to a qubit and also traversed in reverse:
 
 ```spinach
-bell_prep : H  FCX(q 1)
+bell_prep : H | FCX(q 1)
 ```
 
 Pipelines can reference named qubits as gate arguments:
