@@ -19,17 +19,19 @@ name : H | Y
 1 -> H | Y
 ```
 
-### Once named they can be traversed in reverse:
+### Once named they can be run in reverse:
 
 ```spinach
 1 -> name | name <-
 ```
 
-Here, the first `name` is traversed from left to right and the second time from right to left. It's equivalent to:
+`name <-` applies the **inverse (adjoint)** of the pipeline: gates in reverse order, each daggered. For `name : H | Y` (H and Y are self-adjoint) this is equivalent to:
 
 ```spinach
 1 -> H | Y | Y | H
 ```
+
+but in general each gate is inverted too, e.g. `S <-` becomes `ST` and `RX(0.25) <-` becomes `RX(-0.25)`, so `name | name <-` is always the identity up to global phase.
 
 ---
 
@@ -522,8 +524,81 @@ q 0 -> PHASE(0.5)    # adds a global phase of π/2
 Wraps a named instruction pipeline into a pytket `CircBox` sub-circuit:
 
 ```spinach
-bell_prep : H  FCX(q 1)
+bell_prep : H | FCX(q 1)
 [q 0, q 1] -> CIRCBOX(bell_prep)
 ```
 
 The named pipeline is compiled into an isolated sub-circuit and embedded as an opaque box in the parent circuit. This is useful for hierarchical circuit design.
+
+---
+
+## Parameterized pipelines
+
+A pipeline can declare parameters; call it with arguments. If you pass one
+fewer argument than the pipeline declares, the **action target fills the first
+parameter**:
+
+```spinach
+rot(t) : RZ(t) | RX(t)
+q 0 -> rot(0.25)        # literal angle
+q 0 -> rot(theta)       # symbolic angle — bind later (see Symbolic angles)
+
+bell(self, other) : H | FCX(other)
+alice : q 0
+bob   : q 1
+alice -> bell(bob)      # target alice binds to `self`
+```
+
+Inside a parameterized pipeline, a single-qubit gate with a parameter argument
+applies to that parameter qubit: `H(b)` applies H to `b`.
+
+## Symbolic angles
+
+Any undeclared name in a gate angle position is a **symbolic parameter**:
+
+```spinach
+q 0 -> RZ(theta)
+```
+
+compiles to `rz((theta)*pi)` in QASM. Bind symbols from Python
+(`Spinach.create_circuit(code, params={"theta": 0.5})`) or the CLI
+(`--set theta=0.5`, repeatable). Unbound symbols are an error at bind time.
+
+## Quantum control: `~`
+
+Append `~ <control>` to a gate, pipeline or parenthesized group to make it
+quantum-controlled (a `QControlBox` in pytket):
+
+```spinach
+prep : H | X
+anc  : q 3
+q 2 -> RZ(0.5) ~ q 1          # controlled-RZ, control q 1
+q 2 -> (H | X) ~ [q 0, q 1]   # multi-control
+q 2 -> prep ~ anc             # controlled named pipeline
+```
+
+`~` composes with `<-` (the adjoint of a controlled gate is the controlled
+adjoint) and with the repeat count. It cannot be combined with a classical
+`if` on the same gate, and the inner operation must be unitary.
+
+## State preparation: `PREP`
+
+```spinach
+qs : [q 0, q 1]
+qs -> PREP([0.5, 0.5, 0.5, 0.5])   # prepare (|00>+|01>+|10>+|11>)/2
+```
+
+`PREP([a0, ..., a_{2^n-1}])` prepares the state with those amplitudes on the
+target qubits (auto-normalized; the first target qubit is the most
+significant bit of the amplitude index). `PREP` is unitary but has no
+state-preparation adjoint, so it cannot appear in a `<-` pipeline.
+
+## Basis measurement: `MX` / `MY` / `MZ`
+
+Measure in the X or Y basis instead of Z (a basis rotation is inserted before
+the measurement):
+
+```spinach
+q 0 -> MX        # H, then M
+q 0 -> MY(b0)    # S-dagger, H, then M into b0
+```
