@@ -589,7 +589,7 @@ qs -> PREP([0.5, 0.5, 0.5, 0.5])   # prepare (|00>+|01>+|10>+|11>)/2
 ```
 
 `PREP([a0, ..., a_{2^n-1}])` prepares the state with those amplitudes on the
-target qubits (auto-normalized; the first target qubit is the least
+target qubits (auto-normalized; the first target qubit is the most
 significant bit of the amplitude index). `PREP` is unitary but has no
 state-preparation adjoint, so it cannot appear in a `<-` pipeline.
 

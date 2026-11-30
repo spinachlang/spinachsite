@@ -53,10 +53,15 @@ Spinach ships a small standard library in `spinachlang/stdlib`, always on the
 module path (after your own files and `SPINACH_PATH`, so you can shadow it):
 
 ```spinach
-from bell import bell      # Bell pair:  1 -> bell(0)
-from ghz import ghz3       # GHZ-3:      0 -> ghz3(1, 2)
-from qft import qft2       # 2-qubit QFT: 0 -> qft2(1)
+from bell import bell       # Bell pair:        1 -> bell(0)
+from ghz import ghz3        # GHZ-3:            0 -> ghz3(1, 2)
+from qft import qft2        # 2-qubit QFT:      0 -> qft2(1)
+from adder import adder2    # ripple-carry adder:  qs -> CIRCBOX(adder2)
+from compare import lt2     # less-than flag:      qs -> CIRCBOX(lt2)
 ```
+
+See [Standard library](stdlib.md) for the full list, the qubit layouts and usage
+examples.
 
 Write your own library files the same way: declare pipelines with parameters
 (see [Gate pipelines](pipeline.md)) and list the public names in `export`.
