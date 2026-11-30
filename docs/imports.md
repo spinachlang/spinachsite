@@ -47,6 +47,20 @@ grp : [b.q0, 1]
 grp -> H
 ```
 
+## The bundled standard library
+
+Spinach ships a small standard library in `spinachlang/stdlib`, always on the
+module path (after your own files and `SPINACH_PATH`, so you can shadow it):
+
+```spinach
+from bell import bell      # Bell pair:  1 -> bell(0)
+from ghz import ghz3       # GHZ-3:      0 -> ghz3(1, 2)
+from qft import qft2       # 2-qubit QFT: 0 -> qft2(1)
+```
+
+Write your own library files the same way: declare pipelines with parameters
+(see [Gate pipelines](pipeline.md)) and list the public names in `export`.
+
 ## Module search path
 
 Module `a.b.c` is resolved, in order, against:
@@ -54,6 +68,7 @@ Module `a.b.c` is resolved, in order, against:
 1. the directory of the importing file (`a/b/c.sph`, or package `a/b/c/__init__.sph`)
 2. the current working directory
 3. each colon-separated entry of the `SPINACH_PATH` environment variable
+4. the bundled standard library (`spinachlang/stdlib`)
 
 Modules are loaded once per compilation; circular imports are an error.
 

@@ -91,6 +91,29 @@ bob -> X if balic
 bob -> Z if bmsg
 ```
 
+## Rich conditions: comparisons, `and` / `or` / `not`
+
+A condition can compare a **bit list read as a little-endian integer** against a
+constant, and combine sub-conditions:
+
+```spinach
+q0 : q 0
+q1 : q 1
+q2 : q 2
+b0 : b 0
+b1 : b 1
+bs : [b0, b1]          # bs is a 2-bit classical integer (b0 = least significant bit)
+
+q0 -> M(b0)
+q1 -> M(b1)
+
+q2 -> X if bs == 3     # ==  !=  <  <=  >  >=   (value range: 0..2^n-1)
+q2 -> Z if bs >= 2
+q2 -> Y if b0 and not b1
+q2 -> H if (bs == 1) or b0
+q2 -> S if bs != 0 else T
+```
+
 ## Notes
 
 - The condition bit must be declared with `b` before it is used in `if`.
