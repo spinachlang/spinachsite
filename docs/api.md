@@ -1,19 +1,19 @@
 ---
-sidebar_position: 8
+sidebar_position: 11
 ---
 
 # api
 There is now a simple graphql API to run the spinachlang compiler on a server.
 ## install
-```bach
+```bash
 pip install spinachlangapi
 ```
 This install the CLI command spinachlangapi
 To run with defaults:
-```bach
+```bash
 spinachlangapi 
 ```
 To run with configuration
-```bach
+```bash
 spinachlangapi --host [host] --port [port]
 ```

@@ -62,7 +62,7 @@ Compile it to a target language:
 spinachlang -l qasm example.sph
 ```
 
-This creates `example.qasm` in the same directory.
+This creates `example.qasm` in the current working directory (or at the path given with `-o`).
 
 ### Supported output languages
 
@@ -97,7 +97,7 @@ Takes a code string and returns a pytket `Circuit` object that you can simulate,
 ```python
 import spinachlang
 
-circuit = spinachlang.create_tket_circuit(code="q 0 -> H | FCX(q 1)  M")
+circuit = spinachlang.create_tket_circuit(code="q 0 -> H | FCX(q 1) | M")
 print(circuit.get_commands())
 ```
 
@@ -143,9 +143,9 @@ pyquil_program = Spinach.to_pyquil(code)
 
 ## LSP server (editor integration)
 
-Spinachlang ships a built-in Language Server Protocol (LSP) server for IDE integration. It provides diagnostics (syntax errors highlighted in real time) and auto-completions for gate names and declared identifiers.
+Spinachlang ships a built-in Language Server Protocol (LSP) server for IDE integration. It provides real-time diagnostics (syntax errors with exact positions from the Rust parser; semantic errors positioned at the offending name), completion (gates, keywords, declared names, importable modules), hover, go-to-definition (including into imported modules), references, rename, and a document outline. See [IDE support](ide.md) for per-editor setup — VS Code, Neovim, Helix, Emacs and more.
 
-### Start in stdio mode (default, for editors like Neovim/VS Code):
+### Start in stdio mode (default, for editors):
 
 ```bash
 spinachlang-lsp
